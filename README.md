@@ -20,7 +20,7 @@ Abre <http://127.0.0.1:3000>.
 
 ## API (JSON)
 
-La sesión viaja en una cookie. `/api/state` incluye `prizeWon`: pasa a `true` al comprar `prize` con cantidad positiva y solo vuelve a `false` con `/api/reset` o una sesión nueva. Con `curl`, usa `-c cookies.txt -b cookies.txt`. Los `plotId` van de 0 a 3.
+La sesión viaja en una cookie. `/api/state` incluye `prizeWon`: pasa a `true` al comprar `prize` con cantidad positiva y solo vuelve a `false` con `/api/reset` o una sesión nueva. Con `curl`, usa `-c cookies.txt -b cookies.txt`. Los `plotId` van de 0 a 3. `/api/state` también da `dailyRewardReadyAt` y `/api/shop` da `fightReward`.
 
 | Método | Ruta | Body |
 |--------|------|------|

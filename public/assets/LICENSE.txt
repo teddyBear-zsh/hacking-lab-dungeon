@@ -1,0 +1,77 @@
+Sprites in this folder come from Kenney packs released under CC0 (see the licenses below).
+
+  potion.png  <- Kenney "Tiny Dungeon", Tiles/tile_0115.png
+  sword.png   <- Kenney "Tiny Dungeon", Tiles/tile_0104.png
+  prize.png   <- Kenney "Tiny Dungeon", Tiles/tile_0090.png (treasure chest)
+  seed.png    <- Kenney "Tiny Farm",    Tiles/tile_0010.png (seed packet)
+
+  keeper.png  <- Kenney "Tiny Dungeon", Tiles/tile_0086.png (shopkeeper)
+  wall.png    <- Kenney "Tiny Dungeon", Tiles/tile_0040.png (shop wall)
+  floor.png   <- Kenney "Tiny Dungeon", Tiles/tile_0048.png (counter texture)
+  banner.png  <- Kenney "Tiny Dungeon", Tiles/tile_0029.png (wall banner)
+  player.png  <- Kenney "Tiny Dungeon", Tiles/tile_0085.png (player on the town map)
+  enemy.png   <- Kenney "Tiny Dungeon", Tiles/tile_0110.png (dungeon monster)
+  building-dungeon.png <- Kenney "Tiny Dungeon", Tiles/tile_0009.png (dungeon entrance)
+  building-shop.png       <- Kenney "Tiny Farm", Tiles/tile_0128.png (shop front)
+  building-greenhouse.png <- Kenney "Tiny Farm", Tiles/tile_0127.png (greenhouse door)
+  tree.png                <- Kenney "Tiny Farm", Tiles/tile_0015.png (town decoration)
+  flower.png              <- Kenney "Tiny Farm", Tiles/tile_0083.png (town decoration)
+  daily.png   <- Kenney "Tiny Dungeon", Tiles/tile_0089.png (daily reward chest)
+  plot-empty.png   <- Kenney "Tiny Farm", Tiles/tile_0000.png (dirt plot)
+  plot-planted.png <- Kenney "Tiny Farm", Tiles/tile_0004.png (sprout)
+  plot-ready.png   <- Kenney "Tiny Farm", Tiles/tile_0006.png (grown plant)
+  crop.png         <- Kenney "Tiny Farm", Tiles/tile_0008.png (harvested crop)
+
+  placeholder.svg: temporary image made for this project, NOT from Kenney.
+  It is used for the coin because neither pack has a coin sprite.
+
+================ Tiny Dungeon: License.txt ================
+
+	
+
+	Tiny Dungeon (1.0)
+
+	Created/distributed by Kenney (www.kenney.nl)
+	Creation date: 05-07-2022
+
+			------------------------------
+
+	License: (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	This content is free to use in personal, educational and commercial projects.
+
+	Support us by crediting Kenney or www.kenney.nl (this is not mandatory)
+
+			------------------------------
+
+	Donate:   http://support.kenney.nl
+	Patreon:  http://patreon.com/kenney/
+
+	Follow on Twitter for updates:
+	http://twitter.com/KenneyNL
+
+================ Tiny Farm: License.txt ================
+
+	
+
+	Tiny Farm (1.0)
+
+	Created/distributed by Kenney (www.kenney.nl)
+	Creation date: 01-07-2026
+
+			------------------------------
+
+	License: (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	This content is free to use in personal, educational and commercial projects.
+	Support us by crediting Kenney or www.kenney.nl (this is not mandatory)
+
+			------------------------------
+
+	Donate:   http://support.kenney.nl
+	Patreon:  http://patreon.com/kenney/
+
+	Follow on Twitter for updates:
+	http://twitter.com/KenneyNL

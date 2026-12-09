@@ -3,11 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Infinite Coins sandbox</title>
+  <title>Infinite Coins</title>
+  <link rel="icon" href="assets/prize.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/town.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/greenhouse.css">
+  <link rel="stylesheet" href="css/dungeon.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
+  <!-- Fixed HUD, shown in every view: warning, gold, prize, inventory, Refresh, dialog and navigation. -->
+  <header>
+    <!-- <p class="warning">Intentionally vulnerable. Test only here.</p> -->
+
+    <div class="hud">
+      <p class="gold"><img id="gold-icon" data-sprite="coin" alt="" width="48" height="48"><span class="label">Gold</span><strong id="gold">...</strong></p>
+      <p id="prize-flag" class="prize-flag"><img data-sprite="prize" alt="" width="32" height="32"><span id="prize-text">No prize</span></p>
+      <button type="button" id="inventory-toggle" aria-expanded="false" aria-controls="inventory-panel"><img data-sprite="potion" alt="" width="32" height="32">Bag</button>
+      <button type="button" id="refresh">Refresh</button>
+      <div id="coin-layer" aria-hidden="true"></div>
+    </div>
+
+    <p id="victory" role="status" hidden><img data-sprite="prize" alt="" width="32" height="32">You won the prize!</p>
+
+    <div id="dialog-box" class="dialog">
+      <img data-sprite="keeper" alt="Shopkeeper" width="32" height="32">
+      <p id="dialog" role="status">Welcome, traveler! Take a look around.</p>
+    </div>
+
+    <section id="inventory-panel" hidden aria-label="Inventory">
+      <h2>Inventory</h2>
+      <ul id="inventory" class="slots"></ul>
+      <button type="button" id="reset" class="small">Reset my account</button>
+      <div id="reset-confirm" class="row" hidden>
+        <p>This erases your gold, items, crops and prize.</p>
+        <button type="button" id="reset-yes" class="danger">Yes, reset</button>
+        <button type="button" id="reset-no" class="small">Cancel</button>
+      </div>
+    </section>
+
+    <nav aria-label="Views">
+      <a href="#/town" data-nav="town"><img data-sprite="player" alt="" width="32" height="32"><span>Town</span></a>
+      <a href="#/shop" data-nav="shop"><img data-sprite="keeper" alt="" width="32" height="32"><span>Shop</span></a>
+      <a href="#/greenhouse" data-nav="greenhouse"><img data-sprite="crop" alt="" width="32" height="32"><span>Greenhouse</span></a>
+      <a href="#/dungeon" data-nav="dungeon"><img data-sprite="sword" alt="" width="32" height="32"><span>Dungeon</span></a>
+    </nav>
+  </header>
+
   <main>
-    <h1>Intentionally vulnerable. Test only here.</h1>
+    <!-- #/town -->
+    <section id="view-town" data-view="town" hidden aria-labelledby="town-title">
+      <h1 id="town-title">Town</h1>
+      <div class="map">
+        <button type="button" class="place" data-view-target="shop" style="--x: 27%; --y: 22%"><img data-sprite="building-shop" alt="" width="96" height="96"><span>Shop</span></button>
+        <button type="button" class="place" data-view-target="greenhouse" style="--x: 73%; --y: 22%"><img data-sprite="building-greenhouse" alt="" width="96" height="96"><span>Greenhouse</span></button>
+        <button type="button" class="place" data-view-target="dungeon" style="--x: 27%; --y: 68%"><img data-sprite="building-dungeon" alt="" width="96" height="96"><span>Dungeon</span></button>
+        <button type="button" class="place" id="daily" data-place="daily" style="--x: 73%; --y: 68%"><img data-sprite="daily" alt="" width="96" height="96"><span id="daily-label">Daily chest</span></button>
+        <img class="decor" data-sprite="tree" alt="" width="64" height="64" style="left: 9%; top: 46%">
+        <img class="decor" data-sprite="tree" alt="" width="64" height="64" style="left: 91%; top: 46%">
+        <img class="decor" data-sprite="flower" alt="" width="48" height="48" style="left: 50%; top: 90%">
+        <img class="decor" data-sprite="flower" alt="" width="48" height="48" style="left: 13%; top: 92%">
+        <img class="decor" data-sprite="flower" alt="" width="48" height="48" style="left: 87%; top: 92%">
+        <img class="decor" data-sprite="flower" alt="" width="48" height="48" style="left: 50%; top: 8%">
+        <img id="player" data-sprite="player" alt="Player" width="48" height="48">
+      </div>
+    </section>
+
+    <!-- #/shop -->
+    <section id="view-shop" data-view="shop" hidden aria-labelledby="shop-title">
+      <h1 id="shop-title">Dungeon Shop</h1>
+      <div class="wall">
+        <img data-sprite="banner" alt="" width="64" height="64">
+        <img data-sprite="keeper" class="keeper" alt="" width="96" height="96">
+        <img data-sprite="banner" alt="" width="64" height="64">
+      </div>
+      <ul id="shop" class="shelf"></ul>
+      <form id="buy-form" class="counter" novalidate>
+        <div class="buy-title">
+          <img id="buy-sprite" alt="" width="48" height="48">
+          <strong id="buy-name">Pick an item</strong>
+        </div>
+        <p id="buy-details"></p>
+        <div class="qty">
+          <button type="button" id="qty-minus" aria-label="Decrease quantity">-</button>
+          <input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="Quantity">
+          <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+          <button id="buy">Buy</button>
+        </div>
+        <p id="buy-hint" class="hint"></p>
+      </form>
+    </section>
+
+    <!-- #/greenhouse -->
+    <section id="view-greenhouse" data-view="greenhouse" hidden aria-labelledby="farm-title">
+      <h1 id="farm-title">Greenhouse</h1>
+      <ul id="plots" class="plots"></ul>
+      <form id="sell-form" novalidate>
+        <img data-sprite="crop" alt="" width="32" height="32">
+        <label>Crops to sell <input id="sell-quantity" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+        <button id="sell">Sell</button>
+      </form>
+      <p id="sell-hint" class="hint"></p>
+    </section>
+
+    <!-- #/dungeon -->
+    <section id="view-dungeon" data-view="dungeon" hidden aria-labelledby="dungeon-title">
+      <h1 id="dungeon-title">Dungeon</h1>
+      <div class="arena">
+        <img data-sprite="enemy" class="enemy" alt="Monster" width="128" height="128">
+      </div>
+      <button type="button" id="fight"><img data-sprite="sword" alt="" width="32" height="32"><span id="fight-label">Fight</span></button>
+    </section>
   </main>
 </body>
 </html>

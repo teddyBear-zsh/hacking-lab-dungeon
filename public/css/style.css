@@ -1,0 +1,119 @@
+/* Shared look: base, HUD, navigation, inventory. Plain CSS, system fonts only, no external files. */
+:root {
+  --night: #14101f;
+  --panel: #1f1830;
+  --wood: #8a5a2b;
+  --wood-dark: #4a2f17;
+  --gold: #ffd400;
+  --cream: #fff4d6;
+  --red: #c4162a;
+  --green: #2f7d32;
+  --blue: #1d4ed8;
+  --nav-height: 64px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--cream);
+  font: bold 1.0625rem/1.35 ui-monospace, Menlo, Consolas, "Courier New", monospace;
+  letter-spacing: 0.03em;
+  text-shadow: 2px 2px 0 #000;
+  overflow-wrap: anywhere;
+  padding-bottom: var(--nav-height); /* room for the bottom nav on phones */
+}
+
+img { image-rendering: pixelated; vertical-align: middle; flex: none; }
+h1 { margin: 0 0 0.5rem; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.1em; }
+h2 { margin: 0 0 0.5rem; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.1em; }
+p { margin: 0.25rem 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- Buttons and inputs ---------- */
+button, input {
+  min-width: 44px;
+  min-height: 44px;
+  border: 3px solid #000;
+  font: inherit;
+  letter-spacing: inherit;
+}
+button {
+  padding: 0.25rem 0.9rem;
+  background: var(--blue);
+  color: #fff;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.35), inset 0 3px 0 rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+button:active:not(:disabled) { transform: translateY(2px); }
+button:disabled, input:disabled { background: #3a3550; color: #aaa; cursor: not-allowed; box-shadow: none; text-shadow: none; }
+input { width: 5.5rem; padding: 0 0.5rem; background: #fff; color: #000; text-align: center; text-shadow: none; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.small { background: #555; font-size: 0.9rem; }
+.danger { background: var(--red); }
+.hint { color: var(--gold); min-height: 1.35em; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+button img { margin-right: 0.35rem; }
+
+/* ---------- Fixed HUD ---------- */
+header { position: sticky; top: 0; z-index: 3; background: var(--night); }
+.warning { margin: 0; padding: 0.25rem 0.75rem; background: var(--gold); color: #000; text-align: center; text-shadow: none; }
+
+.hud { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; padding: 0.25rem 0.75rem; border-bottom: 4px solid #000; }
+.gold { display: flex; align-items: center; gap: 0.35rem; flex: 1 1 100%; margin: 0; min-width: 0; color: var(--gold); font-size: 1.25rem; }
+.gold strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 2.25rem; line-height: 1.1; }
+.gold .label { text-transform: uppercase; }
+.gold img { animation: bounce 1.6s steps(2, jump-none) infinite; }
+.prize-flag { display: flex; align-items: center; gap: 0.25rem; margin: 0; padding: 0.1rem 0.35rem; border: 3px dashed #777; color: #bbb; font-size: 0.8rem; letter-spacing: 0; white-space: nowrap; }
+.prize-flag img { filter: grayscale(1) brightness(0.6); }
+.prize-flag.won { border: 3px solid var(--gold); color: var(--gold); animation: blink 0.8s steps(2, jump-none) infinite; }
+.prize-flag.won img { filter: none; }
+#coin-layer { position: absolute; left: 0.75rem; top: 2.5rem; width: 12rem; height: 0; }
+.hud button { padding: 0.1rem 0.5rem; font-size: 0.95rem; }
+.hud button img { margin-right: 0.2rem; }
+
+#victory { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0; padding: 0.35rem; background: var(--gold); color: #000; text-transform: uppercase; text-shadow: none; animation: blink 0.8s steps(2, jump-none) infinite; }
+
+.dialog { display: flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0.2rem 0.75rem; background: var(--cream); color: #1b1020; border-bottom: 4px solid var(--wood-dark); text-shadow: none; }
+.dialog p { margin: 0; }
+.dialog.error { background: var(--red); color: #fff; }
+
+/* Inventory panel opens over the page, under the HUD. */
+#inventory-panel { position: absolute; top: 100%; left: 0; right: 0; max-height: 70vh; overflow-y: auto; padding: 0.75rem; background: var(--panel); border-bottom: 4px solid #000; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.5); }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 0.5rem; margin-bottom: 0.75rem; }
+.slots li { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0.25rem; background: #2d2444; border: 3px solid #000; box-shadow: inset 2px 2px 0 #00000066; }
+.slots .name { font-size: 0.8rem; text-transform: uppercase; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.slots .count { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--gold); }
+.slots .count.negative { color: #ff7b8a; }
+
+/* ---------- Navigation: bottom bar on phones, top bar on wide screens ---------- */
+nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; height: var(--nav-height); background: #0b0814; border-top: 4px solid #000; }
+nav a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 44px; color: var(--cream); text-decoration: none; font-size: 0.8rem; text-transform: uppercase; }
+nav a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+nav a[aria-current="page"] { background: #4b3a7a; color: var(--gold); box-shadow: inset 0 4px 0 var(--gold); }
+
+/* ---------- Views ---------- */
+main { max-width: 56rem; margin: 0 auto; padding: 0.75rem; }
+[data-view] { padding: 0.75rem; border: 4px solid #000; background: var(--panel); box-shadow: inset 0 0 0 3px #5b4a85; }
+
+@media (min-width: 900px) {
+  body { font-size: 1.25rem; padding-bottom: 0; }
+  .hud { flex-wrap: nowrap; }
+  .gold { flex: 1; }
+  nav { position: static; height: auto; border-top: 0; border-bottom: 4px solid #000; }
+  nav a { flex-direction: row; gap: 0.5rem; min-height: 52px; font-size: 1rem; }
+}
+
+/* ---------- Animations (all cheap: transform and opacity only) ---------- */
+@keyframes bounce { 50% { transform: translateY(-4px); } }
+@keyframes blink { 50% { opacity: 0.55; } }
+@keyframes coin-up { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-48px); opacity: 0; } }
+@keyframes coin-down { from { transform: translateY(-48px); opacity: 1; } to { transform: translateY(0); opacity: 0; } }
+.coin-fly { position: absolute; top: 0; width: 24px; height: 24px; animation: coin-up 0.9s ease-out forwards; pointer-events: none; }
+.coin-fly.down { animation-name: coin-down; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,45 @@
+/* Shop view: wall, shopkeeper, shelf of slots, counter with the buy panel. */
+#view-shop { background: none; padding: 0; border: 0; box-shadow: none; }
+#view-shop h1 { padding: 0.5rem 0.75rem 0; margin: 0; background: #232a4a; border: 4px solid #000; border-bottom: 0; }
+.wall {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 0.5rem 0 0;
+  background: url("../assets/wall.png") 0 0 / 64px 64px;
+  border: 4px solid #000;
+  border-bottom: 0;
+}
+.keeper { animation: bounce 2s steps(2, jump-none) infinite; }
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--wood);
+  border: 4px solid #000;
+  border-top: 8px solid var(--wood-dark);
+  border-bottom: 8px solid var(--wood-dark);
+}
+@media (min-width: 560px) { .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.slot { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; padding: 0.25rem; background: #2d2444; }
+.slot img { margin: 0; }
+.slot .name { font-size: 1.1rem; text-transform: uppercase; }
+.slot .stat { display: flex; justify-content: space-between; gap: 0.25rem; width: 100%; font-size: 0.85rem; min-width: 0; }
+.slot .stat span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot .status { min-height: 1.2em; font-size: 0.8rem; color: var(--gold); }
+.slot.unavailable img { filter: grayscale(0.8) brightness(0.7); }
+.slot[aria-pressed="true"] { outline: 4px solid var(--gold); outline-offset: -4px; background: #4b3a7a; }
+.slot[aria-pressed="true"] img { animation: bounce 1s steps(2, jump-none) infinite; }
+
+.counter {
+  padding: 0.75rem;
+  background: var(--wood-dark) url("../assets/floor.png") 0 0 / 64px 64px;
+  background-blend-mode: multiply;
+  border: 4px solid #000;
+  border-top: 0;
+}
+.buy-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.25rem; text-transform: uppercase; }
+.qty { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.25rem; }
+.qty #buy { background: var(--green); min-width: 6rem; font-size: 1.25rem; }

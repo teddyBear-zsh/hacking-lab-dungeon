@@ -243,6 +243,20 @@ for (const mode of ['vulnerable', 'secure']) {
       assert.equal(await won(), false);
     });
 
+    test('exposes the data the frontend needs', async () => {
+      const { agent, post, state, clock } = setup(mode);
+      const shop = (await agent.get('/api/shop').expect(200)).body;
+      assert.equal(shop.fightReward, 10);
+      assert.deepEqual(shop.items.find((i) => i.id === 'prize'), {
+        id: 'prize', price: 500, stock: 3, maxPerPurchase: 1, unique: true,
+      });
+      assert.equal((await state()).dailyRewardReadyAt, null);
+      await post('daily-reward').expect(200);
+      assert.equal((await state()).dailyRewardReadyAt, clock.time + 86_400_000);
+      await post('reset').expect(200);
+      assert.equal((await state()).dailyRewardReadyAt, null);
+    });
+
     test('cannot plant on an occupied plot', async () => {
       const { post } = setup(mode);
       await post('buy', { itemId: 'seed', quantity: 2 }).expect(200);

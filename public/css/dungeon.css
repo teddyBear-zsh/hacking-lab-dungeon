@@ -1,0 +1,13 @@
+/* Dungeon view: one enemy on a dungeon floor and the Fight button. */
+.arena {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 12rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 1rem;
+  background: url("../assets/wall.png") 0 0 / 64px 64px;
+  border: 4px solid #000;
+}
+.enemy { animation: bounce 1.2s steps(2, jump-none) infinite; }
+#fight { font-size: 1.25rem; background: var(--red); }

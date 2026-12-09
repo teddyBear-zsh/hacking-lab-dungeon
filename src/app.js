@@ -54,6 +54,9 @@ function stateView(player, config, now) {
       readyAt: plot ? plot.plantedAt + config.growthSeconds * 1000 : null,
     })),
     lastClaimedAt: player.lastClaimedAt,
+    // Informational only; whether it is enforced depends on ./rules.
+    dailyRewardReadyAt:
+      player.lastClaimedAt === null ? null : player.lastClaimedAt + config.dailyRewardCooldownSeconds * 1000,
     prizeWon: player.prizeWon,
     serverTime: now,
   };
@@ -63,6 +66,7 @@ function shopView(player, config) {
   return {
     items: Object.entries(config.items).map(([id, item]) => ({ id, ...item, stock: player.stock[id] })),
     cropSellPrice: config.cropSellPrice,
+    fightReward: config.fightReward,
   };
 }
 

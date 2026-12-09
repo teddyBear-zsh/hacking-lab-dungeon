@@ -1,0 +1,13 @@
+/* Greenhouse view: grid of plots and the selling stand. */
+#view-greenhouse { background: #17331c; }
+.plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.75rem; }
+@media (min-width: 700px) { .plots { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.plots li { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.25rem; background: #2b5a2f; border: 3px solid #000; min-width: 0; }
+.plots .ground { width: 64px; height: 64px; display: grid; place-items: center; background: url("../assets/plot-empty.png") center / 64px 64px; image-rendering: pixelated; }
+.plots li[data-state="planted"] .ground img { animation: bounce 1.5s steps(2, jump-none) infinite; }
+.plots li[data-state="ready"] .ground img { animation: bounce 0.8s steps(2, jump-none) infinite; }
+.plots .status { text-align: center; font-size: 0.9rem; }
+.plots .row { justify-content: center; }
+.plots button { padding: 0.25rem 0.5rem; font-size: 0.9rem; }
+#sell-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+#sell-form label { display: inline-flex; align-items: center; gap: 0.5rem; }

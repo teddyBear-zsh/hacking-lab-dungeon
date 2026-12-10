@@ -1,40 +1,76 @@
 'use strict';
 
-// Greenhouse view: plots (plant, harvest, countdown) and the crop selling stand.
+// Greenhouse view: plots (plant, harvest, growth stages with a countdown) and the crop selling stand.
 
-import { $, element, compact, formatWait, validQuantity, MAX_QUANTITY } from '../util.js';
+import { $, element, compact, formatWait, validQuantity, play, reducedMotion, MAX_QUANTITY } from '../util.js';
 import { SPRITES } from '../sprites.js';
 import { game, act, serverNow } from '../game.js';
 
 const rows = [];
 
+// Floating text over a node, removed by a timer (with reduced motion there is no animationend).
+function floatOver(node, text, className) {
+  const label = element('span', { className: `pop-text ${className}`, textContent: text });
+  node.append(label);
+  setTimeout(() => label.remove(), 1100);
+}
+
+function coinBurst(node) {
+  if (reducedMotion.matches) return;
+  for (let i = 0; i < 5; i += 1) {
+    const coin = element('span', { className: 'coin-fly up' });
+    coin.style.left = `${10 + i * 18}%`;
+    coin.style.animationDelay = `${i * 60}ms`;
+    node.append(coin);
+    setTimeout(() => coin.remove(), 1400);
+  }
+}
+
 function createRow(plotId) {
   const sprite = element('img', { alt: '', width: 48, height: 48 });
   const ground = element('div', { className: 'ground' }, sprite);
+  const fill = element('div', { className: 'grow-fill' });
+  const bar = element('div', { className: 'grow-bar', role: 'progressbar', ariaLabel: `Plot ${plotId} growth` }, fill);
   const status = element('span', { className: 'status' });
   const plant = element('button', { type: 'button', textContent: 'Plant' });
   const harvest = element('button', { type: 'button', textContent: 'Harvest' });
-  plant.addEventListener('click', () => act('/api/plant', { plotId }, 'Planted. Be patient!'));
-  harvest.addEventListener('click', () => act('/api/harvest', { plotId }, 'Fresh crops!'));
-  const li = element('li', {}, ground, element('span', { textContent: `Plot ${plotId}` }), status,
+  const li = element('li', {}, ground, element('span', { textContent: `Plot ${plotId}` }), bar, status,
     element('div', { className: 'row' }, plant, harvest));
+  plant.addEventListener('click', async () => {
+    if (await act('/api/plant', { plotId }, 'Planted. Be patient!') === '') play(ground, 'plant');
+  });
+  harvest.addEventListener('click', async () => {
+    if (await act('/api/harvest', { plotId }, 'Fresh crops!') === '') {
+      play(ground, 'harvest');
+      floatOver(ground, '+1 crop', 'crop');
+    }
+  });
   $('plots').append(li);
-  return { li, sprite, status, plant, harvest };
+  return { li, sprite, fill, bar, status, plant, harvest };
 }
 
-// Countdowns only. Runs from the browser clock and never calls the server.
+// Growth stages and countdowns. Runs from the browser clock and never calls the server.
 export function renderGreenhouseTimers() {
   const { state } = game;
   const now = serverNow();
   for (const plot of state.plots) {
     const row = rows[plot.plotId] ??= createRow(plot.plotId);
     const empty = plot.plantedAt === null;
+    const total = empty ? 1 : Math.max(1, plot.readyAt - plot.plantedAt);
     const wait = empty ? 0 : plot.readyAt - now;
-    const phase = empty ? 'empty' : wait > 0 ? 'planted' : 'ready';
-    row.li.dataset.state = phase;
+    const progress = empty ? 0 : Math.min(1, Math.max(0, 1 - wait / total));
+    const stage = empty ? 'empty' : wait <= 0 ? 'ready' : progress < 0.5 ? 'sprout' : 'growing';
+    row.li.dataset.state = stage;
     row.sprite.hidden = empty;
-    if (!empty) row.sprite.src = SPRITES[phase === 'ready' ? 'plot-ready' : 'plot-planted'];
-    row.status.textContent = empty ? 'empty' : wait > 0 ? `ready in ${formatWait(wait)}` : 'ready!';
+    if (!empty) row.sprite.src = SPRITES[{ sprout: 'plot-planted', growing: 'plot-growing', ready: 'plot-ready' }[stage]];
+    row.fill.style.width = `${progress * 100}%`;
+    row.bar.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+    row.status.textContent = {
+      empty: 'empty',
+      sprout: `sprout, ${formatWait(wait)}`,
+      growing: `growing, ${formatWait(wait)}`,
+      ready: 'ready!',
+    }[stage];
     row.plant.disabled = !empty || !(state.inventory.seed > 0);
     row.harvest.disabled = empty || wait > 0;
   }
@@ -55,9 +91,14 @@ export function renderGreenhouse() {
 
 export function initGreenhouse() {
   $('sell-quantity').addEventListener('input', renderGreenhouse);
-  $('sell-form').addEventListener('submit', (event) => {
+  $('sell-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     const quantity = game.state && validQuantity($('sell-quantity'), Math.min(game.state.crops, MAX_QUANTITY));
-    if (quantity) act('/api/sell', { quantity }, 'Fine crops! Here is your gold.');
+    if (!quantity) return;
+    const before = game.state.gold;
+    if (await act('/api/sell', { quantity }, 'Fine crops! Here is your gold.') === '') {
+      floatOver($('sell-fx'), `+${compact(game.state.gold - before)} gold`, 'gold');
+      coinBurst($('sell-fx'));
+    }
   });
 }

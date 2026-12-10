@@ -2,10 +2,7 @@
 
 // Hash router: #/town (default), #/shop, #/greenhouse, #/dungeon. Changing view never calls the server.
 
-import { showTown } from './views/town.js';
-
 const VIEWS = ['town', 'shop', 'greenhouse', 'dungeon'];
-const onShow = { town: showTown };
 
 function currentView() {
   const name = location.hash.replace(/^#\//, '');
@@ -24,7 +21,6 @@ function show() {
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  onShow[name]?.();
   window.scrollTo(0, 0);
 }
 

@@ -23,6 +23,9 @@ export const SPRITES = {
   tree: 'assets/tree.png',
   flower: 'assets/flower.png',
   'plot-planted': 'assets/plot-planted.png',
+  'plot-growing': 'assets/plot-growing.png',
+  chicken: 'assets/chicken.png',
+  sheep: 'assets/sheep.png',
   'plot-ready': 'assets/plot-ready.png',
 };
 

@@ -32,15 +32,32 @@
 .place:not(:disabled) img { animation: bounce 1.6s steps(2, jump-none) infinite; }
 .place:hover:not(:disabled) span, .place:focus-visible span { background: var(--blue); }
 
+/* Idle life: the player bobs in the square, trees sway, the ready chest wiggles, two animals wander. */
 #player {
   position: absolute;
   z-index: 1;
   left: 50%;
   top: 46%;
   transform: translate(-50%, -50%);
-  transition: left 0.5s linear, top 0.5s linear;
   pointer-events: none;
+  animation: bob 1.4s steps(2, jump-none) infinite;
 }
-#player.no-move { transition: none; }
-
 .decor { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
+.decor[data-sprite="tree"] { transform-origin: 50% 100%; animation: sway 3s ease-in-out infinite; }
+#daily:not(:disabled) img { animation: wiggle 1.2s ease-in-out infinite; }
+
+.critter { position: absolute; pointer-events: none; transform: translate(-50%, -50%); }
+.critter.chicken { top: 94%; animation: wander 16s linear infinite; }
+.critter.sheep { top: 46%; animation: wander 22s linear -8s infinite; }
+
+@keyframes bob { 50% { transform: translate(-50%, calc(-50% - 5px)); } }
+@keyframes sway { 50% { transform: translate(-50%, -50%) rotate(4deg); } }
+@keyframes wiggle { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-8deg); } 80% { transform: rotate(8deg); } 90% { transform: rotate(-4deg); } }
+/* Walks right, turns, walks back. */
+@keyframes wander {
+  0% { left: 22%; transform: translate(-50%, -50%) scaleX(-1); }
+  49% { left: 78%; transform: translate(-50%, -50%) scaleX(-1); }
+  50% { left: 78%; transform: translate(-50%, -50%) scaleX(1); }
+  99% { left: 22%; transform: translate(-50%, -50%) scaleX(1); }
+  100% { left: 22%; transform: translate(-50%, -50%) scaleX(-1); }
+}

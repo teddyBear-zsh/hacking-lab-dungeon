@@ -20,7 +20,7 @@ Abre <http://127.0.0.1:3000>.
 
 ## API (JSON)
 
-La sesión viaja en una cookie. `/api/state` incluye `prizeWon`: pasa a `true` al comprar `prize` con cantidad positiva y solo vuelve a `false` con `/api/reset` o una sesión nueva. Con `curl`, usa `-c cookies.txt -b cookies.txt`. Los `plotId` van de 0 a 3. `/api/state` también da `dailyRewardReadyAt` y `/api/shop` da `fightReward`.
+La sesión viaja en una cookie. `/api/state` incluye `prizeWon`: pasa a `true` al comprar `prize` con cantidad positiva y solo vuelve a `false` con `/api/reset` o una sesión nueva. Con `curl`, usa `-c cookies.txt -b cookies.txt`. Los `plotId` van de 0 a 3. `/api/state` también da `dailyRewardReadyAt` y `fightReadyAt`, y `/api/shop` da `fightReward`. `/api/fight` exige esperar `FIGHT_COOLDOWN_SECONDS` entre peleas en **ambos** modos (antes de tiempo responde `409` con `{"error": "..."}`); no es uno de los fallos del workshop.
 
 | Método | Ruta | Body |
 |--------|------|------|
@@ -56,6 +56,7 @@ curl -c cookies.txt -b cookies.txt -H 'Content-Type: application/json' \
 | `PLOT_COUNT` | `4` | Número de parcelas. |
 | `GROWTH_SECONDS` | `60` | Tiempo de crecimiento. |
 | `DAILY_REWARD_COOLDOWN_SECONDS` | `86400` | Espera entre recompensas diarias. |
+| `FIGHT_COOLDOWN_SECONDS` | `30` | Espera entre peleas, aplicada en ambos modos. `0` la desactiva. |
 | `MAX_SESSIONS` | `5000` | Al llenarse se descarta la sesión usada hace más tiempo. |
 | `SESSION_IDLE_SECONDS` | `14400` | Inactividad antes de expirar una sesión. |
 | `SESSION_RATE_LIMIT` | `120` | Peticiones por minuto por sesión. |

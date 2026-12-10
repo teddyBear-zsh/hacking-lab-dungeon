@@ -54,6 +54,7 @@ function loadConfig(env = process.env) {
     plotCount: int('PLOT_COUNT', 4, 1),
     growthSeconds: int('GROWTH_SECONDS', 60),
     dailyRewardCooldownSeconds: int('DAILY_REWARD_COOLDOWN_SECONDS', 86400),
+    fightCooldownSeconds: int('FIGHT_COOLDOWN_SECONDS', 30),
 
     maxSessions: int('MAX_SESSIONS', 5000, 1),
     sessionIdleSeconds: int('SESSION_IDLE_SECONDS', 14400, 1),

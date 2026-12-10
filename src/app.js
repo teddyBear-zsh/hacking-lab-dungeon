@@ -38,6 +38,7 @@ function newPlayer(config) {
     crops: 0,
     plots: Array(config.plotCount).fill(null),
     lastClaimedAt: null,
+    lastFoughtAt: null,
     // Sticky: inventory alone can be brought back to 0 with a negative quantity.
     prizeWon: false,
   };
@@ -57,6 +58,8 @@ function stateView(player, config, now) {
     // Informational only; whether it is enforced depends on ./rules.
     dailyRewardReadyAt:
       player.lastClaimedAt === null ? null : player.lastClaimedAt + config.dailyRewardCooldownSeconds * 1000,
+    // Enforced in both modes, so the client can show a countdown that survives a reload.
+    fightReadyAt: player.lastFoughtAt === null ? null : player.lastFoughtAt + config.fightCooldownSeconds * 1000,
     prizeWon: player.prizeWon,
     serverTime: now,
   };
@@ -209,10 +212,19 @@ function createApp(config, { now = Date.now } = {}) {
   });
 
   api.post('/fight', (req, res) => {
+    const { player } = req.session;
     const { goldEarned } = body(req);
+    const time = now();
     ensure(Number.isInteger(goldEarned) && goldEarned >= 0 && goldEarned <= MAX_GOLD_EARNED, 'Invalid goldEarned');
+    // Shared by both modes: this is a bug fix, not one of the planted flaws.
+    ensure(
+      player.lastFoughtAt === null || time - player.lastFoughtAt >= config.fightCooldownSeconds * 1000,
+      'The monster has not respawned yet',
+      409,
+    );
 
-    req.session.player.gold += rules.fightGold(goldEarned, config);
+    player.lastFoughtAt = time;
+    player.gold += rules.fightGold(goldEarned, config);
     reply(req, res);
   });
 

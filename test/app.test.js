@@ -160,6 +160,49 @@ describe('flaw 7: client side fight reward', () => {
 });
 
 for (const mode of ['vulnerable', 'secure']) {
+  describe(`${mode}: fight cooldown`, () => {
+    test('early fight rejected like an early daily reward, allowed after the wait', async () => {
+      const { post, state, clock } = setup(mode);
+      assert.equal((await state()).fightReadyAt, null);
+      await post('fight', { goldEarned: 10 }).expect(200);
+      const readyAt = clock.time + 30_000;
+      assert.equal((await state()).fightReadyAt, readyAt);
+      clock.time += 30_000 - 1;
+      const early = await post('fight', { goldEarned: 10 }).expect(409);
+      assert.deepEqual(early.body, { error: 'The monster has not respawned yet' });
+      assert.equal((await state()).gold, 110);
+      assert.equal((await state()).fightReadyAt, readyAt, 'a rejected fight does not restart the wait');
+      clock.time += 1;
+      const res = await post('fight', { goldEarned: 10 }).expect(200);
+      assert.equal(res.body.gold, 120);
+      assert.equal(res.body.fightReadyAt, clock.time + 30_000);
+    });
+
+    test('planted flaw still decides the reward after the wait', async () => {
+      const { post, clock } = setup(mode);
+      await post('fight', { goldEarned: 10 }).expect(200);
+      clock.time += 30_000;
+      const res = await post('fight', { goldEarned: 10000 }).expect(200);
+      assert.equal(res.body.gold, mode === 'vulnerable' ? 10110 : 120);
+    });
+
+    test('invalid goldEarned does not start the wait; reset clears it', async () => {
+      const { post, state } = setup(mode);
+      await post('fight', { goldEarned: -1 }).expect(400);
+      await post('fight', { goldEarned: 10 }).expect(200);
+      await post('reset').expect(200);
+      assert.equal((await state()).fightReadyAt, null);
+      await post('fight', { goldEarned: 10 }).expect(200);
+    });
+
+    test('FIGHT_COOLDOWN_SECONDS overrides the wait', async () => {
+      const { post } = setup(mode, { FIGHT_COOLDOWN_SECONDS: '0' });
+      await post('fight', { goldEarned: 10 }).expect(200);
+      await post('fight', { goldEarned: 10 }).expect(200);
+      assert.throws(() => loadConfig({ FIGHT_COOLDOWN_SECONDS: '-1' }), /Invalid FIGHT_COOLDOWN_SECONDS/);
+    });
+  });
+
   describe(`${mode}: shared behavior`, () => {
     test('normal flow: buy, plant, grow, harvest, sell, fight, daily reward', async () => {
       const { post, clock } = setup(mode);

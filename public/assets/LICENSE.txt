@@ -21,6 +21,9 @@ Sprites in this folder come from Kenney packs released under CC0 (see the licens
   plot-planted.png <- Kenney "Tiny Farm", Tiles/tile_0004.png (sprout)
   plot-ready.png   <- Kenney "Tiny Farm", Tiles/tile_0006.png (grown plant)
   crop.png         <- Kenney "Tiny Farm", Tiles/tile_0008.png (harvested crop)
+  dagger.png  <- Kenney "Tiny Dungeon", Tiles/tile_0103.png (slash attack without a sword)
+  hammer.png  <- Kenney "Tiny Dungeon", Tiles/tile_0117.png (smash attack)
+  staff.png   <- Kenney "Tiny Dungeon", Tiles/tile_0129.png (magic attack)
 
   placeholder.svg: temporary image made for this project, NOT from Kenney.
   It is used for the coin because neither pack has a coin sprite.

@@ -110,10 +110,24 @@
     <!-- #/dungeon -->
     <section id="view-dungeon" data-view="dungeon" hidden aria-labelledby="dungeon-title">
       <h1 id="dungeon-title">Dungeon</h1>
-      <div class="arena">
-        <img data-sprite="enemy" class="enemy" alt="Monster" width="128" height="128">
+      <div class="arena" id="arena">
+        <div class="enemy-hp">
+          <div class="hp-bar" role="progressbar" aria-label="Monster HP" aria-valuemin="0" id="hp-bar"><div id="hp-fill"></div></div>
+          <span id="hp-text"></span>
+        </div>
+        <div class="fighter hero" id="hero"><img data-sprite="player" alt="You" width="96" height="96"></div>
+        <div class="fighter foe" id="foe"><img data-sprite="enemy" class="enemy" alt="Monster" width="128" height="128"></div>
+        <img id="weapon" alt="" width="64" height="64">
+        <div id="orb" aria-hidden="true"></div>
+        <div id="damage-layer" aria-hidden="true"></div>
       </div>
-      <button type="button" id="fight"><img data-sprite="sword" alt="" width="32" height="32"><span id="fight-label">Fight</span></button>
+      <p id="fight-status" class="fight-status" role="status"></p>
+      <div class="attacks">
+        <button type="button" data-attack="slash"><img id="slash-icon" data-sprite="dagger" alt="" width="32" height="32"><span>Slash</span><small data-damage="slash"></small></button>
+        <button type="button" data-attack="smash"><img data-sprite="hammer" alt="" width="32" height="32"><span>Smash</span><small data-damage="smash"></small></button>
+        <button type="button" data-attack="magic"><img data-sprite="staff" alt="" width="32" height="32"><span>Magic</span><small data-damage="magic"></small></button>
+      </div>
+      <p id="sword-hint" class="hint"></p>
     </section>
   </main>
 </body>

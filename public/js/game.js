@@ -34,8 +34,9 @@ async function load() {
 }
 
 // Runs one action (a single POST, or nothing for Refresh) and then reloads from the server.
+// Returns '' on success, the error message on failure, or null if another action was still running.
 export async function act(url, body, okText) {
-  if (busy) return;
+  if (busy) return null;
   busy = true;
   let error = '';
   try {
@@ -51,4 +52,5 @@ export async function act(url, body, okText) {
   if (error) say(error, true);
   else if (okText) say(okText);
   busy = false;
+  return error;
 }

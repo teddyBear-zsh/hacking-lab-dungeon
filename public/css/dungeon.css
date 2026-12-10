@@ -1,13 +1,95 @@
-/* Dungeon view: one enemy on a dungeon floor and the Fight button. */
+/* Dungeon view: hero and monster on a dungeon wall, HP bar, three attack buttons.
+   Every effect is decoration only (pointer-events: none), so animations never block taps. */
 .arena {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  min-height: 12rem;
-  margin-bottom: 0.75rem;
-  padding-bottom: 1rem;
+  position: relative;
+  height: 15rem;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
   background: url("../assets/wall.png") 0 0 / 64px 64px;
   border: 4px solid #000;
 }
+.arena > :not(.enemy-hp) { pointer-events: none; }
+
+.enemy-hp { position: absolute; top: 0.5rem; left: 38%; right: 0.5rem; display: flex; flex-direction: column; gap: 0.15rem; }
+.hp-bar { height: 20px; background: #3a0d12; border: 3px solid #000; }
+#hp-fill { width: 100%; height: 100%; background: linear-gradient(#ff6b6b, #c4162a); transition: width 0.3s steps(6, end); }
+#hp-text { font-size: 0.95rem; text-align: right; white-space: nowrap; }
+
+.fighter { position: absolute; bottom: 0.75rem; }
+.hero { left: 6%; }
+.foe { right: 6%; }
 .enemy { animation: bounce 1.2s steps(2, jump-none) infinite; }
-#fight { font-size: 1.25rem; background: var(--red); }
+.foe.is-dead { opacity: 0.3; filter: grayscale(1); }
+.foe.is-dead .enemy { animation: none; }
+
+#weapon { position: absolute; right: 22%; bottom: 4.5rem; opacity: 0; transform-origin: 50% 90%; }
+#weapon.anim-magic { right: auto; left: 22%; bottom: 3.5rem; }
+#orb { position: absolute; left: 24%; bottom: 4.5rem; width: 28px; height: 28px; border-radius: 50%; opacity: 0; background: radial-gradient(#fff, #d69cff 40%, #7b2cbf); box-shadow: 0 0 18px 6px #c77dff; }
+
+#damage-layer { position: absolute; right: 8%; bottom: 9.5rem; width: 8rem; height: 0; }
+.float { position: absolute; left: 0; right: 0; text-align: center; font-size: 2rem; animation: float-up 0.9s ease-out forwards; }
+.float.slash { color: #fff; }
+.float.smash { color: #ffa53b; font-size: 2.6rem; }
+.float.magic { color: #e2b6ff; }
+.float.reward { color: var(--gold); font-size: 2.6rem; }
+
+.fight-status { min-height: 2.7em; font-size: 1.1rem; color: var(--gold); }
+.fight-status.error { color: #ff8a96; }
+
+.attacks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.attacks button { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; min-height: 5.5rem; padding: 0.35rem 0.25rem; font-size: 1.1rem; }
+.attacks button img { margin: 0; width: 40px; height: 40px; }
+.attacks small { font-size: 0.85rem; opacity: 0.9; }
+[data-attack="slash"]:not(:disabled) { background: #2f5fa8; }
+[data-attack="smash"]:not(:disabled) { background: #b4561b; }
+[data-attack="magic"]:not(:disabled) { background: #6a2c9e; }
+
+/* ---------- Attack and reaction animations ---------- */
+.hero.anim-lunge { animation: lunge 0.35s ease-out; }
+.hero.anim-cast { animation: cast 0.5s ease-out; }
+.hero.anim-flinch { animation: flinch 0.4s ease-out 0.15s; }
+.foe.anim-hit { animation: hit 0.4s linear; }
+.foe.anim-zap { animation: zap 0.6s linear 0.25s; }
+.foe.anim-counter { animation: counter 0.45s ease-in-out; }
+.foe.anim-die { animation: die 0.6s ease-out; }
+.foe.anim-spawn { animation: spawn 0.5s ease-out; }
+#weapon.anim-slash { animation: slash 0.35s ease-out; }
+#weapon.anim-smash { animation: smash 0.45s ease-in; }
+#weapon.anim-magic { animation: raise 0.5s ease-out; }
+#orb.anim-fly { animation: fly 0.4s ease-in 0.1s; }
+.arena.anim-quake { animation: quake 0.35s linear 0.25s; }
+
+@keyframes float-up { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-56px); opacity: 0; } }
+@keyframes lunge { 40% { transform: translateX(70px); } }
+@keyframes cast { 40% { transform: translateY(-10px); filter: drop-shadow(0 0 10px #c77dff); } }
+@keyframes flinch { 30% { transform: translateX(-12px); filter: brightness(2) sepia(1) hue-rotate(-50deg) saturate(5); } }
+@keyframes hit {
+  0%, 20% { filter: brightness(4); }
+  25% { transform: translateX(10px); }
+  50% { transform: translateX(-10px); }
+  75% { transform: translateX(6px); }
+}
+@keyframes zap {
+  0%, 40% { filter: brightness(1.5) drop-shadow(0 0 12px #c77dff) hue-rotate(220deg); }
+  20% { transform: translateX(6px); }
+  40% { transform: translateX(-6px); }
+}
+@keyframes counter { 45% { transform: translateX(-90px); } }
+@keyframes die { 0% { filter: brightness(4); } 100% { transform: scale(0.7) rotate(-15deg); } }
+@keyframes spawn { from { transform: scale(0); opacity: 0; } }
+@keyframes slash {
+  0% { opacity: 1; transform: rotate(-80deg); }
+  80% { opacity: 1; transform: rotate(80deg); }
+  100% { opacity: 0; transform: rotate(80deg); }
+}
+@keyframes smash {
+  0% { opacity: 1; transform: translateY(-90px) rotate(-120deg); }
+  70% { opacity: 1; transform: translateY(0) rotate(0); }
+  100% { opacity: 0; transform: translateY(0) rotate(0); }
+}
+@keyframes raise { 0%, 80% { opacity: 1; transform: translateY(-14px); filter: drop-shadow(0 0 8px #c77dff); } }
+@keyframes fly {
+  0% { opacity: 1; left: 24%; transform: scale(0.5); }
+  100% { opacity: 1; left: 72%; transform: scale(1.3); }
+}
+@keyframes quake { 25% { transform: translate(4px, 3px); } 50% { transform: translate(-4px, -2px); } 75% { transform: translate(3px, -3px); } }

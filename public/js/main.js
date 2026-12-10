@@ -7,7 +7,7 @@ import { initRouter } from './router.js';
 import { initTown, renderTownTimers } from './views/town.js';
 import { initShop, renderShop } from './views/shop.js';
 import { initGreenhouse, renderGreenhouse, renderGreenhouseTimers } from './views/greenhouse.js';
-import { initDungeon, renderDungeon } from './views/dungeon.js';
+import { initDungeon, renderDungeon, renderDungeonTimers } from './views/dungeon.js';
 
 // These checks are only for convenience. This sandbox is INTENTIONALLY VULNERABLE:
 // open the network tab and look at what is really sent to the server.
@@ -34,6 +34,7 @@ setInterval(() => {
   if (!game.state) return;
   renderTownTimers();
   renderGreenhouseTimers();
+  renderDungeonTimers();
 }, 1000);
 
 act();

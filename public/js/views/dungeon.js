@@ -7,6 +7,7 @@
 import { $, element, compact, formatWait, play } from '../util.js';
 import { SPRITES } from '../sprites.js';
 import { game, act, serverNow } from '../game.js';
+import { sound } from '../sound.js';
 
 const MAX_HP = 100;
 const SWORD_BONUS = 10;
@@ -57,6 +58,7 @@ function attack(kind) {
   if (kind === 'magic') play($('orb'), 'fly');
   if (kind === 'smash') play($('arena'), 'quake');
   floatText(`-${damage}`, kind);
+  sound(kind);
 
   clearTimeout(counterTimer);
   if (hp === 0) defeat();
@@ -68,6 +70,7 @@ async function defeat() {
   phase = 'sending';
   clearTimeout(counterTimer);
   play($('foe'), 'die');
+  sound('defeat');
   renderFight();
 
   const before = game.state.gold;

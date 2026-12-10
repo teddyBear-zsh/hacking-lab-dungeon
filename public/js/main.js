@@ -3,6 +3,7 @@
 import { applySprites } from './sprites.js';
 import { act, onChange, game } from './game.js';
 import { initHud, renderHud } from './hud.js';
+import { initSound } from './sound.js';
 import { initRouter } from './router.js';
 import { initTown, renderTownTimers } from './views/town.js';
 import { initShop, renderShop } from './views/shop.js';
@@ -13,6 +14,7 @@ import { initDungeon, renderDungeon, renderDungeonTimers } from './views/dungeon
 // open the network tab and look at what is really sent to the server.
 
 applySprites();
+initSound();
 initHud();
 initTown();
 initShop();

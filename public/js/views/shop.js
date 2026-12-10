@@ -8,6 +8,7 @@ import { $, element, compact, setNumber, validQuantity, reducedMotion, MAX_QUANT
 import { SPRITES } from '../sprites.js';
 import { game, act } from '../game.js';
 import { hotbarSlot } from '../hud.js';
+import { sound } from '../sound.js';
 
 const PRIZE_ID = 'prize';
 const items = new Map(); // itemId -> { button, price }
@@ -85,6 +86,7 @@ async function buy() {
   }
   shopkeeper(`Thank you! ${quantity} x ${item.id}. Anything else?`);
   flyToHotbar(item.id);
+  sound('buy');
   $('qty').value = '1';
   renderShop();
 }

@@ -4,6 +4,7 @@
 
 import { request, post } from './api.js';
 import { say } from './dialog.js';
+import { sound } from './sound.js';
 
 export const game = {
   state: null,
@@ -49,7 +50,10 @@ export async function act(url, body, okText) {
   } catch (e) {
     error ||= e.message;
   }
-  if (error) say(error, true);
+  if (error) {
+    say(error, true);
+    sound('error');
+  }
   else if (okText) say(okText);
   busy = false;
   return error;

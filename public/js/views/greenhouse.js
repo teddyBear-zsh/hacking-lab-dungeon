@@ -5,6 +5,7 @@
 import { $, element, compact, formatWait, validQuantity, play, reducedMotion, MAX_QUANTITY } from '../util.js';
 import { SPRITES } from '../sprites.js';
 import { game, act, serverNow } from '../game.js';
+import { sound } from '../sound.js';
 
 const rows = [];
 
@@ -37,11 +38,15 @@ function createRow(plotId) {
   const li = element('li', {}, ground, element('span', { textContent: `Plot ${plotId}` }), bar, status,
     element('div', { className: 'row' }, plant, harvest));
   plant.addEventListener('click', async () => {
-    if (await act('/api/plant', { plotId }, 'Planted. Be patient!') === '') play(ground, 'plant');
+    if (await act('/api/plant', { plotId }, 'Planted. Be patient!') === '') {
+      play(ground, 'plant');
+      sound('plant');
+    }
   });
   harvest.addEventListener('click', async () => {
     if (await act('/api/harvest', { plotId }, 'Fresh crops!') === '') {
       play(ground, 'harvest');
+      sound('harvest');
       floatOver(ground, '+1 crop', 'crop');
     }
   });

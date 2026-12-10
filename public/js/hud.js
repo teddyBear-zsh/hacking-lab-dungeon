@@ -6,12 +6,14 @@
 import { $, element, compact, setNumber, play, reducedMotion } from './util.js';
 import { SPRITES } from './sprites.js';
 import { game, act } from './game.js';
+import { sound } from './sound.js';
 
 const COUNT_MS = 1200;
 const slots = new Map(); // item name -> { li, amount, count }
 let shownGold = null;
 let goldAnimation = 0;
 let goldTimer = 0;
+let prizeWasWon = null;
 
 function spawnCoins(direction) {
   if (reducedMotion.matches) return;
@@ -35,6 +37,7 @@ function showGold(target) {
     return;
   }
   const up = target > from;
+  if (up) sound('gold');
   $('gold-box').classList.toggle('up', up);
   $('gold-box').classList.toggle('down', !up);
   $('gold-delta').textContent = `${up ? '+' : '-'}${compact(Math.abs(target - from))}`;
@@ -102,6 +105,8 @@ export function renderHud() {
   renderHotbar(state);
   renderPrize(state);
   $('victory').hidden = !state.prizeWon;
+  if (prizeWasWon === false && state.prizeWon) sound('prize');
+  prizeWasWon = state.prizeWon;
 }
 
 export function initHud() {

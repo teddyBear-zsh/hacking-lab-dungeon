@@ -23,6 +23,13 @@ export function compact(n) {
   return `${n < 0 ? '-' : ''}${value.toFixed(1).replace(/\.0$/, '')}${'KMBT'[unit]}`;
 }
 
+// Restarts a CSS animation, even if the same one is still running. Animation classes start with "anim-".
+export function play(node, name) {
+  node.classList.remove(...[...node.classList].filter((c) => c.startsWith('anim-')));
+  void node.offsetWidth;
+  node.classList.add(`anim-${name}`);
+}
+
 export function setNumber(node, n) {
   node.textContent = compact(n);
   node.title = String(n);

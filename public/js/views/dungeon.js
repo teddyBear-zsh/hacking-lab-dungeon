@@ -4,7 +4,7 @@
 // Attacks send nothing. Exactly one POST /api/fight (same body as always) is sent when the monster's HP reaches 0.
 // There is no player HP: the monster's counterattack is only an animation.
 
-import { $, element, compact, formatWait } from '../util.js';
+import { $, element, compact, formatWait, play } from '../util.js';
 import { SPRITES } from '../sprites.js';
 import { game, act, serverNow } from '../game.js';
 
@@ -27,13 +27,6 @@ let counterTimer = 0;
 const hasSword = () => game.state.inventory.sword > 0;
 const bonus = () => (hasSword() ? SWORD_BONUS : 0);
 const waitMs = () => (game.state.fightReadyAt === null ? 0 : game.state.fightReadyAt - serverNow());
-
-// Restarts a CSS animation, even if the same one is still running. Animation classes start with "anim-".
-function play(node, name) {
-  node.classList.remove(...[...node.classList].filter((c) => c.startsWith('anim-')));
-  void node.offsetWidth;
-  node.classList.add(`anim-${name}`);
-}
 
 function floatText(text, kind) {
   const number = element('span', { className: `float ${kind}`, textContent: text });

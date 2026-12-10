@@ -18,10 +18,15 @@
     <!-- <p class="warning">Intentionally vulnerable. Test only here.</p> -->
 
     <div class="hud">
-      <p class="gold"><img id="gold-icon" data-sprite="coin" alt="" width="48" height="48"><span class="label">Gold</span><strong id="gold">...</strong></p>
-      <p id="prize-flag" class="prize-flag"><img data-sprite="prize" alt="" width="32" height="32"><span id="prize-text">No prize</span></p>
-      <button type="button" id="inventory-toggle" aria-expanded="false" aria-controls="inventory-panel"><img data-sprite="potion" alt="" width="32" height="32">Bag</button>
+      <p class="gold" id="gold-box"><img id="gold-icon" data-sprite="coin" alt="" width="48" height="48"><span class="label">Gold</span><strong id="gold">...</strong><span id="gold-delta" aria-hidden="true"></span></p>
       <button type="button" id="refresh">Refresh</button>
+      <ul id="hotbar" class="hotbar" aria-label="Inventory"></ul>
+      <button type="button" id="reset" class="small" aria-expanded="false" aria-controls="reset-confirm">Reset</button>
+      <div id="prize-flag" class="prize-progress">
+        <img data-sprite="prize" alt="" width="32" height="32">
+        <div class="bar" id="prize-bar" role="progressbar" aria-label="Gold toward the prize" aria-valuemin="0" aria-valuemax="100"><div id="prize-fill"></div></div>
+        <span id="prize-text">No prize</span>
+      </div>
       <div id="coin-layer" aria-hidden="true"></div>
     </div>
 
@@ -32,16 +37,13 @@
       <p id="dialog" role="status">Welcome, traveler! Take a look around.</p>
     </div>
 
-    <section id="inventory-panel" hidden aria-label="Inventory">
-      <h2>Inventory</h2>
-      <ul id="inventory" class="slots"></ul>
-      <button type="button" id="reset" class="small">Reset my account</button>
-      <div id="reset-confirm" class="row" hidden>
-        <p>This erases your gold, items, crops and prize.</p>
+    <div id="reset-confirm" class="reset-confirm" hidden>
+      <p>This erases your gold, items, crops and prize.</p>
+      <div class="row">
         <button type="button" id="reset-yes" class="danger">Yes, reset</button>
         <button type="button" id="reset-no" class="small">Cancel</button>
       </div>
-    </section>
+    </div>
 
     <nav aria-label="Views">
       <a href="#/town" data-nav="town"><img data-sprite="player" alt="" width="32" height="32"><span>Town</span></a>
@@ -73,25 +75,37 @@
     <!-- #/shop -->
     <section id="view-shop" data-view="shop" hidden aria-labelledby="shop-title">
       <h1 id="shop-title">Dungeon Shop</h1>
-      <div class="wall">
-        <img data-sprite="banner" alt="" width="64" height="64">
-        <img data-sprite="keeper" class="keeper" alt="" width="96" height="96">
-        <img data-sprite="banner" alt="" width="64" height="64">
+      <div class="backwall">
+        <img data-sprite="banner" class="banner" alt="" width="64" height="64">
+        <button type="button" class="prize-display" id="prize-display" data-item="prize">
+          <img data-sprite="prize" alt="" width="96" height="96">
+          <span class="tag" id="prize-tag"></span>
+        </button>
+        <img data-sprite="banner" class="banner" alt="" width="64" height="64">
+        <img data-sprite="keeper" class="keeper" alt="Shopkeeper" width="96" height="96">
       </div>
-      <ul id="shop" class="shelf"></ul>
-      <form id="buy-form" class="counter" novalidate>
-        <div class="buy-title">
-          <img id="buy-sprite" alt="" width="48" height="48">
-          <strong id="buy-name">Pick an item</strong>
+      <ul id="shop" class="counter-top" aria-label="Items on the counter"></ul>
+
+      <form id="deal" class="rpg-box" novalidate>
+        <img data-sprite="keeper" alt="" width="48" height="48" class="portrait">
+        <div class="rpg-body">
+          <p id="shop-say" role="status">Welcome! Tap anything on my counter.</p>
+          <div id="deal-panel" hidden>
+            <p class="deal-name"><img id="deal-sprite" alt="" width="40" height="40"><strong id="deal-title"></strong></p>
+            <p id="deal-details" class="deal-details"></p>
+            <div class="qty">
+              <button type="button" id="qty-minus" aria-label="Decrease quantity">-</button>
+              <input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="Quantity">
+              <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+              <strong id="deal-total" class="deal-total"></strong>
+            </div>
+            <p id="deal-hint" class="hint"></p>
+            <div class="row">
+              <button id="buy">Buy</button>
+              <button type="button" id="never-mind" class="small">Never mind</button>
+            </div>
+          </div>
         </div>
-        <p id="buy-details"></p>
-        <div class="qty">
-          <button type="button" id="qty-minus" aria-label="Decrease quantity">-</button>
-          <input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="Quantity">
-          <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
-          <button id="buy">Buy</button>
-        </div>
-        <p id="buy-hint" class="hint"></p>
       </form>
     </section>
 

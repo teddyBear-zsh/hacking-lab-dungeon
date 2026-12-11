@@ -19,7 +19,7 @@ function floatOver(node, text, className) {
 function coinBurst(node) {
   if (reducedMotion.matches) return;
   for (let i = 0; i < 5; i += 1) {
-    const coin = element('span', { className: 'coin-fly up' });
+    const coin = element('img', { src: SPRITES.coin, alt: '', className: 'coin-fly up' });
     coin.style.left = `${10 + i * 18}%`;
     coin.style.animationDelay = `${i * 60}ms`;
     node.append(coin);

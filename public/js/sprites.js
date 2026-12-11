@@ -1,8 +1,8 @@
 'use strict';
 
-// Kenney sprites (CC0, see assets/LICENSE.txt). The coin is still a placeholder: no coin in the packs.
+// Kenney sprites (CC0, see assets/LICENSE.txt).
 export const SPRITES = {
-  coin: 'assets/placeholder.svg',
+  coin: 'assets/coin.png',
   potion: 'assets/potion.png',
   seed: 'assets/seed.png',
   sword: 'assets/sword.png',

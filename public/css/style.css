@@ -140,8 +140,7 @@ main { max-width: 56rem; margin: 0 auto; padding: 0.75rem; }
 @keyframes delta { 0% { transform: translateY(6px); opacity: 0; } 15%, 70% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
 @keyframes coin-up { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-48px); opacity: 0; } }
 @keyframes coin-down { from { transform: translateY(-48px); opacity: 1; } to { transform: translateY(0); opacity: 0; } }
-/* Flying coins are drawn in CSS: neither Kenney pack has a coin sprite. */
-.coin-fly { position: absolute; top: 0; width: 22px; height: 22px; border: 3px solid #000; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6a0, var(--gold) 45%, #b8860b); animation: coin-up 0.9s ease-out forwards; pointer-events: none; }
+.coin-fly { position: absolute; top: 0; width: 28px; height: 28px; animation: coin-up 0.9s ease-out forwards; pointer-events: none; }
 .coin-fly.down { animation-name: coin-down; }
 
 @media (prefers-reduced-motion: reduce) {

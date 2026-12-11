@@ -18,7 +18,7 @@ let prizeWasWon = null;
 function spawnCoins(direction) {
   if (reducedMotion.matches) return;
   for (let i = 0; i < 6; i += 1) {
-    const coin = element('span', { className: `coin-fly ${direction}` });
+    const coin = element('img', { src: SPRITES.coin, alt: '', className: `coin-fly ${direction}` });
     coin.style.left = `${4 + i * 12}%`;
     coin.style.animationDelay = `${i * 70}ms`;
     setTimeout(() => coin.remove(), 1500);

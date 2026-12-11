@@ -2,7 +2,7 @@
 
 // Greenhouse view: plots (plant, harvest, growth stages with a countdown) and the crop selling stand.
 
-import { $, element, compact, formatWait, validQuantity, play, reducedMotion, MAX_QUANTITY } from '../util.js';
+import { $, element, coins, compact, formatWait, validQuantity, play, reducedMotion, MAX_QUANTITY } from '../util.js';
 import { SPRITES } from '../sprites.js';
 import { game, act, serverNow } from '../game.js';
 import { sound } from '../sound.js';
@@ -11,7 +11,7 @@ const rows = [];
 
 // Floating text over a node, removed by a timer (with reduced motion there is no animationend).
 function floatOver(node, text, className) {
-  const label = element('span', { className: `pop-text ${className}`, textContent: text });
+  const label = element('span', { className: `pop-text ${className}` }, text);
   node.append(label);
   setTimeout(() => label.remove(), 1100);
 }
@@ -89,9 +89,9 @@ export function renderGreenhouse() {
   const canSell = validQuantity($('sell-quantity'), sellMax) !== null;
   $('sell-quantity').max = sellMax;
   $('sell').disabled = !canSell;
-  $('sell-hint').textContent = state.crops < 1
-    ? 'No crops to sell'
-    : canSell ? `${compact(shop.cropSellPrice)} gold each` : `Enter a whole number from 1 to ${compact(sellMax)}`;
+  $('sell-hint').replaceChildren(...(state.crops < 1
+    ? ['No crops to sell']
+    : canSell ? [coins(shop.cropSellPrice), ' each'] : [`Enter a whole number from 1 to ${compact(sellMax)}`]));
 }
 
 export function initGreenhouse() {
@@ -102,7 +102,7 @@ export function initGreenhouse() {
     if (!quantity) return;
     const before = game.state.gold;
     if (await act('/api/sell', { quantity }, 'Fine crops! Here is your gold.') === '') {
-      floatOver($('sell-fx'), `+${compact(game.state.gold - before)} gold`, 'gold');
+      floatOver($('sell-fx'), element('span', {}, '+', coins(game.state.gold - before)), 'gold');
       coinBurst($('sell-fx'));
     }
   });

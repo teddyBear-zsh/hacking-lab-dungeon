@@ -4,7 +4,7 @@
 // Attacks send nothing. Exactly one POST /api/fight (same body as always) is sent when the monster's HP reaches 0.
 // There is no player HP: the monster's counterattack is only an animation.
 
-import { $, element, compact, formatWait, play } from '../util.js';
+import { $, element, coins, compact, formatWait, play } from '../util.js';
 import { SPRITES } from '../sprites.js';
 import { game, act, serverNow } from '../game.js';
 import { sound } from '../sound.js';
@@ -23,6 +23,7 @@ let hp = MAX_HP;
 let phase = 'ready';
 let result = ''; // victory or server error text, kept until the next monster appears
 let resultIsError = false;
+let reward = null; // gold granted by the last victory, shown as a coin amount
 let counterTimer = 0;
 
 const hasSword = () => game.state.inventory.sword > 0;
@@ -30,7 +31,7 @@ const bonus = () => (hasSword() ? SWORD_BONUS : 0);
 const waitMs = () => (game.state.fightReadyAt === null ? 0 : game.state.fightReadyAt - serverNow());
 
 function floatText(text, kind) {
-  const number = element('span', { className: `float ${kind}`, textContent: text });
+  const number = element('span', { className: `float ${kind}` }, text);
   $('damage-layer').append(number);
   // A timer, not animationend: with reduced motion there is no animation to end.
   setTimeout(() => number.remove(), 1000);
@@ -88,9 +89,10 @@ async function defeat() {
   } else {
     phase = 'resting';
     const granted = game.state.gold - before;
-    result = `Victory! +${compact(granted)} gold`;
+    result = 'Victory!';
+    reward = granted;
     resultIsError = false;
-    floatText(`+${compact(granted)}`, 'reward');
+    floatText(element('span', {}, '+', coins(granted)), 'reward');
   }
   sync();
   renderFight();
@@ -105,6 +107,7 @@ function sync() {
     phase = 'ready';
     hp = MAX_HP;
     result = '';
+    reward = null;
     play($('foe'), 'spawn');
   }
 }
@@ -124,7 +127,8 @@ function renderFight() {
   let status = result;
   if (phase === 'sending') status = 'Defeated! Collecting the reward...';
   else if (!status) status = hp === MAX_HP ? 'A monster appears! Pick an attack.' : 'Keep attacking!';
-  $('fight-status').textContent = status;
+  if (reward !== null && phase !== 'sending' && status === result) $('fight-status').replaceChildren(`${result} +`, coins(reward));
+  else $('fight-status').textContent = status;
   $('fight-status').classList.toggle('error', phase !== 'sending' && resultIsError && status === result);
 }
 

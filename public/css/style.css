@@ -53,6 +53,8 @@ input { width: 5.5rem; padding: 0 0.5rem; background: #fff; color: #000; text-al
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .small { background: #555; font-size: 0.9rem; }
 .danger { background: var(--red); }
+.coins { display: inline-flex; align-items: center; gap: 0.2rem; white-space: nowrap; }
+.coins img { margin: 0; }
 .hint { color: var(--gold); min-height: 1.35em; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 button img { margin-right: 0.35rem; }
@@ -66,9 +68,9 @@ header { position: sticky; top: 0; z-index: 3; background: var(--night); }
 .gold { position: relative; display: flex; align-items: center; gap: 0.35rem; flex: 1 1 50%; margin: 0; min-width: 0; color: var(--gold); font-size: 1.25rem; }
 .gold strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 2.25rem; line-height: 1.1; }
 .gold .label { text-transform: uppercase; }
-/* On narrow phones the coin says "gold": keep the word for screen readers only. */
+/* The coin says "gold": keep the word for screen readers only. */
+.gold .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 420px) {
-  .gold .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .gold img { width: 32px; height: 32px; }
   .gold strong { font-size: 1.9rem; letter-spacing: 0; }
 }

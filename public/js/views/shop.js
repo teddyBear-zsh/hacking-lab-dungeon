@@ -4,7 +4,7 @@
 // The shopkeeper's dialog is the interface: pick an item, choose a quantity, Buy or Never mind.
 // One POST /api/buy {itemId, quantity} per purchase, as always.
 
-import { $, element, compact, setNumber, validQuantity, reducedMotion, MAX_QUANTITY } from '../util.js';
+import { $, element, coins, compact, setNumber, validQuantity, reducedMotion, MAX_QUANTITY } from '../util.js';
 import { SPRITES } from '../sprites.js';
 import { game, act } from '../game.js';
 import { hotbarSlot } from '../hud.js';
@@ -95,7 +95,7 @@ export function renderShop() {
   const { shop } = game;
   for (const item of shop.items) {
     if (item.id === PRIZE_ID) {
-      $('prize-tag').textContent = `${compact(item.price)} gold`;
+      $('prize-tag').replaceChildren(coins(item.price));
       $('prize-display').classList.toggle('unavailable', maxToBuy(item) < 1);
       $('prize-display').setAttribute('aria-label', `Prize, ${item.price} gold`);
       $('prize-display').setAttribute('aria-pressed', String(item.id === selectedId));
@@ -103,7 +103,7 @@ export function renderShop() {
     }
     if (!items.has(item.id)) items.set(item.id, counterItem(item));
     const { button, price } = items.get(item.id);
-    price.textContent = `${compact(item.price)}g`;
+    price.replaceChildren(coins(item.price));
     button.classList.toggle('unavailable', maxToBuy(item) < 1);
     button.setAttribute('aria-pressed', String(item.id === selectedId));
   }
@@ -120,7 +120,7 @@ export function renderShop() {
     ...[['Price', item.price], ['Stock', item.stock], ['Max per purchase', item.maxPerPurchase]].map(([label, value]) => {
       const number = element('strong');
       setNumber(number, value);
-      return element('span', {}, `${label}: `, number);
+      return element('span', {}, `${label}: `, label === 'Price' ? coins(value) : number);
     }),
     ...(item.unique ? [element('span', { textContent: 'One per player' })] : []),
   );
@@ -129,7 +129,7 @@ export function renderShop() {
   $('qty-minus').disabled = max < 1;
   $('qty-plus').disabled = max < 1;
   $('buy').disabled = quantity === null;
-  $('deal-total').textContent = quantity === null ? '' : `Total: ${compact(item.price * quantity)} gold`;
+  $('deal-total').replaceChildren(...(quantity === null ? [] : ['Total: ', coins(item.price * quantity)]));
   $('deal-hint').textContent = whyNotBuy(item) || (quantity === null ? `Enter a whole number from 1 to ${max}` : '');
 }
 

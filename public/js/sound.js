@@ -86,7 +86,9 @@ function notes(type, frequencies, step, duration, volume) {
 const SOUNDS = {
   slash() { noise(0, 0.18, 0.9, 'bandpass', 3500, 600); tone('triangle', 900, 300, 0, 0.12, 0.3); },
   smash() { tone('sine', 160, 40, 0, 0.35, 1.2); noise(0, 0.25, 0.7, 'lowpass', 1200, 100); },
-  magic() { notes('triangle', [660, 880, 1175, 1568], 0.05, 0.18, 0.5); tone('sine', 400, 1600, 0, 0.35, 0.25); },
+  sword() { noise(0, 0.2, 0.8, 'highpass', 2000, 6000); tone('square', 1800, 500, 0, 0.25, 0.25); tone('triangle', 1200, 400, 0.02, 0.3, 0.3); },
+  hurt() { tone('sawtooth', 220, 70, 0, 0.2, 0.6); noise(0, 0.15, 0.5, 'lowpass', 1500, 200); },
+  faint() { tone('sine', 440, 110, 0, 0.7, 0.8); tone('triangle', 330, 82, 0.1, 0.6, 0.4); },
   defeat() { notes('square', [392, 330, 262], 0.09, 0.14, 0.35); noise(0.25, 0.3, 0.5, 'lowpass', 2000, 200); },
   buy() { tone('square', 988, 988, 0, 0.08, 0.35); tone('square', 1319, 1319, 0.08, 0.25, 0.35); },
   error() { tone('sawtooth', 140, 110, 0, 0.12, 0.4); tone('sawtooth', 140, 100, 0.16, 0.18, 0.4); },

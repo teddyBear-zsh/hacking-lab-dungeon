@@ -16,7 +16,6 @@ export const SPRITES = {
   enemy: 'assets/enemy.png',
   dagger: 'assets/dagger.png',
   hammer: 'assets/hammer.png',
-  staff: 'assets/staff.png',
   'building-shop': 'assets/building-shop.png',
   'building-greenhouse': 'assets/building-greenhouse.png',
   'building-dungeon': 'assets/building-dungeon.png',

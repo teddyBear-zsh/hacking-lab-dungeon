@@ -22,6 +22,8 @@ function show() {
     else link.removeAttribute('aria-current');
   }
   window.scrollTo(0, 0);
+  // Lets a view start or stop its own timers. Changing view still sends no requests.
+  window.dispatchEvent(new CustomEvent('viewchange', { detail: name }));
 }
 
 export function initRouter() {

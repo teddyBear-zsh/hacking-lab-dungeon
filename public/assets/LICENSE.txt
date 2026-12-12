@@ -1,7 +1,7 @@
 Sprites in this folder come from Kenney packs released under CC0 (see the licenses below).
 
   potion.png  <- Kenney "Tiny Dungeon", Tiles/tile_0115.png
-  sword.png   <- Kenney "Tiny Dungeon", Tiles/tile_0104.png
+  sword.png   <- Kenney "Tiny Dungeon", Tiles/tile_0104.png (also the sword strike)
   prize.png   <- Kenney "Tiny Dungeon", Tiles/tile_0090.png (treasure chest)
   seed.png    <- Kenney "Tiny Farm",    Tiles/tile_0010.png (seed packet)
 
@@ -24,9 +24,8 @@ Sprites in this folder come from Kenney packs released under CC0 (see the licens
   plot-growing.png <- Kenney "Tiny Farm", Tiles/tile_0005.png (growing plant, middle stage)
   plot-ready.png   <- Kenney "Tiny Farm", Tiles/tile_0006.png (grown plant)
   crop.png         <- Kenney "Tiny Farm", Tiles/tile_0008.png (harvested crop)
-  dagger.png  <- Kenney "Tiny Dungeon", Tiles/tile_0103.png (slash attack without a sword)
-  hammer.png  <- Kenney "Tiny Dungeon", Tiles/tile_0117.png (smash attack)
-  staff.png   <- Kenney "Tiny Dungeon", Tiles/tile_0129.png (magic attack)
+  dagger.png  <- Kenney "Tiny Dungeon", Tiles/tile_0103.png (slash attack)
+  hammer.png  <- Kenney "Tiny Dungeon", Tiles/tile_0117.png (heavy strike)
 
   coin.png         <- Kenney "Pixel Platformer", Tiles/tile_0151.png (gold coin)
 

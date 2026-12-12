@@ -142,7 +142,10 @@
         <img id="weapon" alt="" width="64" height="64">
         <div id="damage-layer" aria-hidden="true"></div>
         <div id="hero-layer" aria-hidden="true"></div>
-        <p id="faint-banner" hidden>You fainted</p>
+        <div id="overlay" class="overlay" hidden>
+          <p id="overlay-title"></p>
+          <button type="button" id="overlay-button"></button>
+        </div>
       </div>
       <p id="fight-status" class="fight-status" role="status"></p>
       <div class="attacks">

@@ -29,7 +29,11 @@
 
 /* The "!" over the monster is the telegraph even when animations are off. */
 #alert { position: absolute; left: 50%; top: -1.6rem; transform: translateX(-50%); padding: 0 0.6rem; background: #ffd400; color: #c4162a; border: 3px solid #000; font-size: 1.6rem; line-height: 1.2; text-shadow: none; }
-#faint-banner { position: absolute; left: 0; right: 0; top: 40%; margin: 0; padding: 0.4rem; text-align: center; text-transform: uppercase; font-size: 1.6rem; background: #000c; color: #ff8a96; }
+/* Game over and victory panel over the middle of the arena; it is the only part of the arena that takes taps. */
+.arena > .overlay { pointer-events: auto; position: absolute; left: 0; right: 0; top: 22%; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.5rem; background: #000d; }
+.overlay p { margin: 0; font-size: 1.6rem; text-transform: uppercase; color: var(--gold); }
+.overlay.over p { color: #ff8a96; }
+.overlay button { min-width: 10rem; background: var(--green); font-size: 1.25rem; }
 
 #weapon { position: absolute; right: 22%; bottom: 4.5rem; opacity: 0; transform-origin: 50% 90%; }
 #weapon.anim-sword { width: 96px; height: 96px; bottom: 3.5rem; right: 18%; }
